@@ -1,0 +1,202 @@
+:root { 
+    --red: #e61e25; 
+    --dark-blue: #0c122b; 
+    --yellow: #ffcc00; 
+    --glass: rgba(12, 18, 43, 0.9); 
+}
+
+body, html { 
+    margin: 0; 
+    padding: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: #000; 
+    overflow: hidden; 
+    font-family: 'Noto Sans Bengali', sans-serif; 
+}
+
+/* Video Container */
+.video-container { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    z-index: 1; 
+    pointer-events: none; 
+}
+
+#ytPlayer { 
+    width: 100%; 
+    height: 100%; 
+    transform: scale(1.6); 
+}
+
+/* Overlay */
+#playOverlay { 
+    position: fixed; 
+    inset: 0; 
+    z-index: 9999; 
+    background: rgba(0,0,0,0.85); 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+}
+
+.play-btn { 
+    background: var(--red); 
+    color: white; 
+    padding: 15px 40px; 
+    border-radius: 50px; 
+    font-size: 20px; 
+    font-weight: bold; 
+    border: 2px solid #fff; 
+    box-shadow: 0 0 20px rgba(230,30,37,0.6); 
+}
+
+/* Top UI */
+.top-ui { 
+    position: absolute; 
+    top: -30px; 
+    left: 20px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    z-index: 100; 
+    pointer-events: none; 
+    width: calc(100% - 40px); 
+}
+
+.channel-logo img { 
+    height: 165px; 
+    filter: drop-shadow(2px 2px 10px rgba(0,0,0,0.7)); 
+}
+
+.live-status { 
+    background: var(--red); 
+    padding: 5px 15px; 
+    border-radius: 4px; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+
+.live-dot { 
+    width: 10px; 
+    height: 10px; 
+    background: #fff; 
+    border-radius: 50%; 
+    animation: blink 1s infinite; 
+}
+
+@keyframes blink { 
+    0%, 100% { opacity: 1; } 
+    50% { opacity: 0.3; } 
+}
+
+/* Lower Third Bar */
+.lower-third { 
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    z-index: 100; 
+    pointer-events: none; 
+}
+
+.ticker-wrap { 
+    display: flex; 
+    height: 70px; 
+    background: var(--glass); 
+    border-top: 3px solid var(--red); 
+    align-items: stretch; 
+    backdrop-filter: blur(10px); 
+}
+
+.ad-flip-container { 
+    width: 220px; 
+    background: #fff; 
+    position: relative; 
+    z-index: 10; 
+    border-right: 3px solid var(--yellow); 
+    flex-shrink: 0; 
+}
+
+.ad-flip-container img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+.label { 
+    background: var(--red); 
+    color: #fff; 
+    padding: 0 15px; 
+    display: flex; 
+    align-items: center; 
+    font-weight: 700; 
+    font-size: 16px; 
+    text-align: center; 
+    white-space: nowrap; 
+}
+
+.news-box { 
+    flex-grow: 1; 
+    overflow: hidden; 
+    display: flex; 
+    align-items: center; 
+}
+
+.news-text { 
+    white-space: nowrap; 
+    display: inline-block; 
+    font-size: 24px; 
+    font-weight: bold; 
+    color: #fff; 
+    animation: scroll 65s linear infinite; 
+}
+
+.datetime-box { 
+    background: var(--yellow); 
+    color: #000; 
+    padding: 0 20px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    min-width: 140px; 
+    border-left: 3px solid var(--red); 
+}
+
+#liveClock { 
+    font-size: 22px; 
+    font-weight: 900; 
+    font-family: 'Roboto', sans-serif; 
+    line-height: 1; 
+}
+
+#liveDate { 
+    font-size: 11px; 
+    font-weight: bold; 
+    margin-top: 3px; 
+}
+
+@keyframes scroll { 
+    from { transform: translateX(100%); } 
+    to { transform: translateX(-100%); } 
+}
+
+/* 📱 Mobile UI Fixes */
+@media (max-width: 768px) {
+    .channel-logo img { height: 150px; }
+    .ticker-wrap { height: 55px; }
+    .ad-flip-container { display: none; }
+    .label { font-size: 12px; padding: 0 10px; }
+    .news-text { font-size: 18px; }
+    .datetime-box { min-width: 100px; padding: 0 10px; }
+    #liveClock { font-size: 16px; }
+    #liveDate { font-size: 9px; }
+    #ytPlayer { transform: scale(1.1); }
+}
